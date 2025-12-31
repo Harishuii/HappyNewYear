@@ -7,8 +7,8 @@ const MusicPlayer = () => {
   const [isMuted, setIsMuted] = useState(false);
   const audioRef = useRef(null);
 
-  // Using a celebratory background music URL
-  const musicUrl = 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3';
+  // Using a celebratory background music URL (placeholder - user can add their own)
+  const musicUrl = '';
 
   useEffect(() => {
     if (audioRef.current) {
