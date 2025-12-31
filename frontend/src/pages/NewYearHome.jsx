@@ -6,8 +6,10 @@ import FireworksCanvas from '../components/FireworksCanvas';
 import CountdownTimer from '../components/CountdownTimer';
 import MusicPlayer from '../components/MusicPlayer';
 import ConfettiEffect from '../components/ConfettiEffect';
+import VirtualSparklers from '../components/VirtualSparklers';
 import { Sparkles, PartyPopper, Star } from 'lucide-react';
 import '../styles/NewYear.css';
+import '../styles/Sparklers.css';
 
 const NewYearHome = () => {
   const [showConfetti, setShowConfetti] = useState(false);
