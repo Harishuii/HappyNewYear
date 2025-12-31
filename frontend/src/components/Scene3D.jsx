@@ -50,7 +50,7 @@ function RotatingText3D() {
       <points ref={particlesRef}>
         <bufferGeometry>
           <bufferAttribute
-            attach="attributes-position"
+            attachObject={['attributes', 'position']}
             count={particles.length / 3}
             array={particles}
             itemSize={3}
