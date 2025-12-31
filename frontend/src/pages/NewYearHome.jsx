@@ -36,6 +36,7 @@ const NewYearHome = () => {
     <div className="new-year-container" ref={containerRef}>
       <MusicPlayer />
       <FireworksCanvas />
+      <VirtualSparklers />
       {showConfetti && <ConfettiEffect />}
 
       {/* Section 1: Hero with 3D Text */}
