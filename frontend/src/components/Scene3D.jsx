@@ -1,91 +1,69 @@
-import React, { useRef, useMemo } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import * as THREE from 'three';
-
-function RotatingText3D() {
-  const meshRef = useRef();
-  const particlesRef = useRef();
-
-  // Create particles
-  const particles = useMemo(() => {
-    const temp = [];
-    for (let i = 0; i < 500; i++) {
-      const x = (Math.random() - 0.5) * 20;
-      const y = (Math.random() - 0.5) * 20;
-      const z = (Math.random() - 0.5) * 20;
-      temp.push(x, y, z);
-    }
-    return new Float32Array(temp);
-  }, []);
-
-  useFrame((state) => {
-    const time = state.clock.getElapsedTime();
-    
-    if (meshRef.current) {
-      meshRef.current.rotation.y = time * 0.3;
-      meshRef.current.rotation.x = Math.sin(time * 0.2) * 0.2;
-      meshRef.current.position.y = Math.sin(time * 0.5) * 0.5;
-    }
-
-    if (particlesRef.current) {
-      particlesRef.current.rotation.y = time * 0.1;
-    }
-  });
-
-  return (
-    <>
-      {/* Main 3D Number */}
-      <mesh ref={meshRef} position={[0, 0, 0]}>
-        <torusGeometry args={[2, 0.6, 16, 100]} />
-        <meshStandardMaterial
-          color="#FFD700"
-          metalness={0.8}
-          roughness={0.2}
-          emissive="#FFD700"
-          emissiveIntensity={0.3}
-        />
-      </mesh>
-
-      {/* Particles */}
-      <points ref={particlesRef}>
-        <bufferGeometry>
-          <bufferAttribute
-            attachObject={['attributes', 'position']}
-            count={particles.length / 3}
-            array={particles}
-            itemSize={3}
-          />
-        </bufferGeometry>
-        <pointsMaterial
-          size={0.05}
-          color="#4FC3F7"
-          transparent
-          opacity={0.6}
-          sizeAttenuation
-        />
-      </points>
-
-      {/* Lights */}
-      <ambientLight intensity={0.5} />
-      <pointLight position={[10, 10, 10]} intensity={1} color="#FFD700" />
-      <pointLight position={[-10, -10, -10]} intensity={0.5} color="#4FC3F7" />
-      <spotLight
-        position={[0, 10, 0]}
-        angle={0.3}
-        penumbra={1}
-        intensity={1}
-        color="#FFD700"
-      />
-    </>
-  );
-}
+import React from 'react';
+import { motion } from 'framer-motion';
 
 const Scene3D = () => {
   return (
     <div className="canvas-container">
-      <Canvas camera={{ position: [0, 0, 8], fov: 50 }}>
-        <RotatingText3D />
-      </Canvas>
+      <div className="css-3d-scene">
+        {/* Rotating 3D Ring */}
+        <motion.div
+          className="ring-3d"
+          animate={{
+            rotateY: [0, 360],
+            rotateX: [-10, 10, -10],
+          }}
+          transition={{
+            rotateY: { duration: 8, repeat: Infinity, ease: 'linear' },
+            rotateX: { duration: 4, repeat: Infinity, ease: 'easeInOut' },
+          }}
+        >
+          <div className="ring-front"></div>
+          <div className="ring-back"></div>
+        </motion.div>
+
+        {/* Floating particles */}
+        {[...Array(50)].map((_, i) => (
+          <motion.div
+            key={i}
+            className="particle-3d"
+            style={{
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
+            }}
+            animate={{
+              y: [0, -30, 0],
+              x: [0, Math.random() * 20 - 10, 0],
+              opacity: [0.3, 1, 0.3],
+              scale: [1, 1.5, 1],
+            }}
+            transition={{
+              duration: 3 + Math.random() * 2,
+              repeat: Infinity,
+              delay: Math.random() * 2,
+            }}
+          />
+        ))}
+
+        {/* Glowing orbs */}
+        <motion.div
+          className="glow-orb orb-1"
+          animate={{
+            x: [0, 100, 0],
+            y: [0, -50, 0],
+            scale: [1, 1.3, 1],
+          }}
+          transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+        />
+        <motion.div
+          className="glow-orb orb-2"
+          animate={{
+            x: [0, -80, 0],
+            y: [0, 60, 0],
+            scale: [1, 1.5, 1],
+          }}
+          transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
+        />
+      </div>
     </div>
   );
 };
